@@ -112,13 +112,13 @@ function Convert-TriggerOperator {
     )
 
     switch ($value) {
-        "gt" { $value = "GreaterThan" }
-        "lt" { $value = "LessThan" }
-        "eq" { $value = "Equal" }
-        "ne" { $value = "NotEqual" }
-        default { $value }
+        'gt' { $out = 'GreaterThan' }
+        'lt' { $out = 'LessThan' }
+        'eq' { $out = 'Equal' }
+        'ne' { $out = 'NotEqual' }
+        default { $out = $value }
     }
-    return $value
+    return $out
 }
 
 function ConvertTo-ISO8601 {
@@ -224,4 +224,5 @@ function ConvertTo-ArmResource {
      return $resourceObject
 }
 #EndRegion HelperFunctions
+
 
