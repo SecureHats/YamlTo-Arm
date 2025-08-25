@@ -67,7 +67,7 @@ function Convert-YamlToArm {
                                 "queryPeriod"              = ConvertTo-ISO8601 $ruleObject.queryPeriod
                                 "triggerOperator"          = Convert-TriggerOperator $ruleObject.triggerOperator
                                 "triggerThreshold"         = $ruleObject.triggerThreshold
-                                "suppressionDuration"      = "PT5M"
+                                "suppressionDuration"      = ($null -eq $ruleObject.suppressionDuration) ? 'PT5M' : ConvertTo-ISO8601 $ruleObject.suppressionDuration
                                 "suppressionEnabled"       = $false
                                 "tactics"                  = $ruleObject.tactics
                                 "techniques"               = $ruleObject.relevantTechniques
@@ -224,3 +224,4 @@ function ConvertTo-ArmResource {
      return $resourceObject
 }
 #EndRegion HelperFunctions
+
